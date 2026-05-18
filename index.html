@@ -1,0 +1,2218 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f3f8ff" />
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self' blob: data:;
+    img-src 'self' data: blob:;
+    media-src 'self' data: blob:;
+    style-src 'self' 'unsafe-inline';
+    script-src 'self' 'unsafe-inline' blob:;
+    connect-src 'none';
+    object-src 'none';
+    base-uri 'none';
+    frame-ancestors 'none';
+    form-action 'self';
+  " />
+  <title>Noviqo</title>
+
+  <style>
+    /* =========================================================
+       নোভিকো - বেস থিম
+       ========================================================= */
+    :root{
+      --bg: #f3f8ff;
+      --bg2: #fbfdff;
+      --surface: rgba(255,255,255,.92);
+      --surface-solid: #ffffff;
+      --line: rgba(14, 34, 69, .10);
+      --line-strong: rgba(14, 34, 69, .16);
+      --text: #102345;
+      --muted: #66789b;
+      --primary: #0083ff;
+      --primary2: #1d56a6;
+      --accent: #2a79ff;
+      --danger: #dc4057;
+      --good: #1f9d63;
+      --radius-xl: 20px;
+      --radius-lg: 16px;
+      --radius-md: 13px;
+      --radius-sm: 11px;
+      --maxw: 1320px;
+      --shadow: none;
+      --shadow-soft: none;
+      --tap: transparent;
+    }
+
+    /* =========================================================
+       রিসেট
+       ========================================================= */
+    *{ box-sizing:border-box; -webkit-tap-highlight-color: var(--tap); }
+    html, body{ height:100%; }
+    body{
+      margin:0;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(42,121,255,.08), transparent 26%),
+        radial-gradient(circle at bottom right, rgba(11,42,91,.06), transparent 28%),
+        linear-gradient(180deg, var(--bg), var(--bg2));
+      font-family: "Hind Siliguri","Noto Sans Bengali",system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+      overflow-x:hidden;
+      user-select:none;
+      -webkit-user-select:none;
+      -ms-user-select:none;
+    }
+
+    input, textarea, button, select{ font:inherit; }
+    input, textarea{ user-select:text; -webkit-user-select:text; }
+    a{ color:inherit; text-decoration:none; }
+    button, input, textarea, select{ outline:none; }
+    input:focus,
+textarea:focus,
+button:focus,
+select:focus{
+
+  outline:none;
+
+  border-color:rgba(0,131,255,.55);
+
+  
+
+  transition:
+  .22s ease;
+}
+    ::selection{ background: rgba(42,121,255,.14); color:inherit; }
+    html,
+body,
+.drawer-body,
+.mini-list{
+  scrollbar-width:none;
+  -ms-overflow-style:none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+.drawer-body::-webkit-scrollbar,
+.mini-list::-webkit-scrollbar{
+  display:none;
+  width:0;
+  height:0;
+}
+
+    /* =========================================================
+       মূল লেআউট
+       ========================================================= */
+    .app{
+  width:100%;
+  min-height:100vh;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+}
+
+    /* =========================================================
+       টপবার: স্থির, চিকন, ফ্ল্যাট
+       ========================================================= */
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:50;
+      height:58px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      padding: 0 10px;
+      border-bottom:1px solid var(--line);
+      background: rgba(255,255,255,.82);
+      backdrop-filter: blur(14px);
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      min-width:0;
+      flex:1;
+    }
+
+    .logo{
+      width:38px;
+      height:38px;
+      border-radius: 12px;
+      overflow:hidden;
+      background: var(--primary);
+      display:grid;
+      place-items:center;
+      color:#fff;
+      font-weight:900;
+      flex:0 0 auto;
+      box-shadow:none;
+    }
+
+    .logo img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:none;
+    }
+
+    .brand-text{
+      min-width:0;
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+
+    .brand-title{
+      margin:0;
+      font-size:15px;
+      line-height:1;
+      font-weight:900;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      max-width: 54vw;
+    }
+
+    .top-actions{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      flex:0 0 auto;
+    }
+
+    /* =========================================================
+       বাটন
+       ========================================================= */
+    .btn, .btn-primary, .btn-danger, .btn-ghost, .chip, .picker-btn{
+      min-height:38px;
+      border-radius: 12px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.86);
+      color:var(--text);
+      padding: 0 12px;
+      cursor:pointer;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      transition: transform .14s ease, background .14s ease, border-color .14s ease, opacity .14s ease;
+    }
+    .btn:active, .btn-primary:active, .btn-danger:active, .btn-ghost:active, .chip:active, .picker-btn:active{
+      transform: translateY(1px);
+    }
+
+    .btn-icon{
+      width:38px;
+      padding:0;
+      flex:0 0 auto;
+    }
+
+    .btn-primary{
+      background: var(--primary);
+      color:#fff;
+      border-color: transparent;
+    }
+
+    .btn-danger{
+      background: var(--danger);
+      color:#fff;
+      border-color: transparent;
+    }
+
+    .btn-ghost{
+      background: rgba(255,255,255,.78);
+      border-color: var(--line);
+    }
+
+    .chip{
+      min-height:32px;
+      border-radius:999px;
+      padding:0 10px;
+      font-size:12px;
+      background: rgba(255,255,255,.80);
+    }
+    .chip.active{
+      background: rgba(11,42,91,.08);
+      border-color: rgba(11,42,91,.14);
+      color: var(--primary);
+      font-weight:700;
+    }
+
+    /* =========================================================
+       হোম: শুধু প্রজেক্ট লিস্ট
+       ========================================================= */
+    .main{
+  padding: 12px 10px 24px;
+}
+
+    .hero{
+      display:none; /* এখানে কোনো লেখা/স্ট্যাট/কাউন্টার নেই */
+    }
+
+    .content{
+      margin-top:0;
+    }
+
+    .toolbar{
+      display:none; /* সার্চ/কাউন্টার/স্ট্যাট নেই */
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:10px;
+      align-items:stretch;
+    }
+
+    /* =========================================================
+       হোম কার্ড: পাতলা, ফ্ল্যাট, টাইটেল + অ্যারো
+       ========================================================= */
+    .card{
+      border:1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255,255,255,.88);
+      overflow:hidden;
+      display:flex;
+      align-items:center;
+      min-height: 62px;
+      padding: 10px;
+      cursor:pointer;
+    }
+
+    .card:active{
+      transform: translateY(1px);
+    }
+
+    .card-media{
+      width:40px;
+      height:40px;
+      border-radius: 12px;
+      overflow:hidden;
+      background: var(--primary);
+      display:grid;
+      place-items:center;
+      color:#fff;
+      font-weight:900;
+      flex:0 0 auto;
+      border:1px solid rgba(255,255,255,.14);
+    }
+
+    .card-media img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:none;
+    }
+
+    .card-body{
+  min-width:0;
+  flex:1;
+
+  padding:0 10px;
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  gap:14px;
+}
+
+    .card-title{
+      margin:0;
+      font-size:15px;
+      line-height:1.25;
+      font-weight:800;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      color:var(--text);
+    }
+
+    .card-arrow{
+      width:36px;
+      height:36px;
+      border-radius: 12px;
+      flex:0 0 auto;
+      display:grid;
+      place-items:center;
+      background: rgba(11,42,91,.06);
+      color: var(--primary);
+      border:1px solid rgba(11,42,91,.08);
+    }
+
+    .card{
+
+  transition:
+  transform .16s ease,
+  background-color .16s ease,
+  border-color .16s ease;
+}
+
+.card:hover{
+
+  background:
+  rgba(0,131,255,.03);
+
+  border-color:
+  rgba(0,131,255,.14);
+}
+
+.card:active{
+
+  transform:
+  scale(.97);
+
+  background:
+  rgba(0,131,255,.10);
+
+  border-color:
+  rgba(0,131,255,.24);
+}
+
+    .card-meta{
+      display:none;
+    }
+
+    .empty{
+      border:1px dashed rgba(16,35,69,.14);
+      border-radius: 16px;
+      background: rgba(255,255,255,.76);
+      padding:18px 14px;
+      text-align:center;
+      color:var(--muted);
+    }
+    .empty h3{
+      margin:0 0 4px;
+      font-size:16px;
+      color:var(--text);
+    }
+    .empty p{
+      margin:0;
+      font-size:13px;
+      line-height:1.6;
+    }
+
+    .load-more{
+      display:none; /* পেজিং/লোড টেক্সট নেই */
+    }
+
+    /* =========================================================
+       সাইড ড্রয়ার: সেটিংস পেজ
+       ========================================================= */
+    .drawer-overlay{
+      position:fixed;
+      inset:0;
+      background: rgba(14,22,39,.26);
+      opacity:0;
+      pointer-events:none;
+      transition:
+opacity .32s ease;
+      z-index:80;
+    }
+    .drawer-overlay.show{
+      opacity:1;
+      pointer-events:auto;
+    }
+
+    .drawer{
+      position:fixed;
+      top:0;
+      right:0;
+      width:min(100vw, 820px);
+      height:100vh;
+      transform: translateX(102%);
+      transition:
+transform .42s cubic-bezier(.22,1,.36,1);
+      z-index:90;
+      background: rgba(251,253,255,.98);
+      border-left:1px solid var(--line);
+      display:flex;
+      flex-direction:column;
+    }
+    .drawer.show{ transform: translateX(0); }
+
+    .drawer-head{
+      position:sticky;
+      top:0;
+      z-index:2;
+      height:58px;
+      padding: 14px 14px;
+      box-sizing:border-box;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      background: rgba(251,253,255,.98);
+      border-bottom:1px solid var(--line);
+    }
+    .drawer-head h2{
+      margin:0;
+      font-size:16px;
+      font-weight:900;
+    }
+
+    .drawer-body{
+  padding:12px;
+  overflow-y:auto;
+  overflow-x:hidden;
+  display:grid;
+  gap:12px;
+  padding-bottom:24px;
+}
+
+    .section{
+      border:1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,255,255,.96);
+      padding:12px;
+    }
+    .section h3{
+  margin:0 0 10px;
+  font-size:14px;
+  font-weight:850;
+  text-align:center;
+}
+    .section p.help{
+  margin:-4px 0 10px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.55;
+  text-align:center;
+}
+
+    .form-grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+    }
+    .form-grid.one{ grid-template-columns:1fr; }
+    .span-2{ grid-column:1 / -1; }
+
+    label{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  font-size:13px;
+  font-weight:700;
+  color:var(--text);
+  text-align:center;
+}
+
+    .input, .textarea{
+      width:100%;
+      border:2px solid rgba(16,35,69,.10);
+      background-clip:padding-box;
+      border-radius: 12px;
+      background: rgba(255,255,255,.96);
+      color:var(--text);
+      padding: 11px 12px;
+      min-height: 44px;
+    }
+    .textarea{
+      resize:vertical;
+      min-height: 104px;
+      line-height:1.55;
+    }
+
+    .hint{
+      font-size:11px;
+      color:var(--muted);
+      font-weight:600;
+    }
+
+    .file-row{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  width:100%;
+}
+
+    .preview{
+  width:88px;
+  height:88px;
+  border-radius:22px;
+  overflow:hidden;
+  background: var(--primary);
+  display:grid;
+  place-items:center;
+  color:#fff;
+  font-weight:900;
+  flex:0 0 auto;
+  margin:auto;
+}
+
+    .preview img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:none;
+    }
+
+    .mini-list{
+      display:grid;
+      gap:8px;
+      max-height: 380px;
+      overflow:auto;
+      padding-right:2px;
+    }
+
+    .mini-item{
+      border:1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255,255,255,.96);
+      padding:10px;
+      display:grid;
+      grid-template-columns: 44px 1fr auto;
+      gap:10px;
+      align-items:center;
+    }
+
+    .mini-thumb{
+      width:44px;
+      height:44px;
+      border-radius: 12px;
+      overflow:hidden;
+      background: var(--primary);
+      display:grid;
+      place-items:center;
+      color:#fff;
+      font-weight:900;
+      flex:0 0 auto;
+      border:1px solid rgba(255,255,255,.16);
+    }
+    .mini-thumb img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:none;
+    }
+
+    .mini-info{
+      min-width:0;
+    }
+    .mini-title{
+      margin:0;
+      font-size:13px;
+      font-weight:800;
+      line-height:1.25;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    .mini-desc{
+      margin:2px 0 0;
+      font-size:11px;
+      color:var(--muted);
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    .mini-tools{
+      display:flex;
+      gap:6px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+      align-items:center;
+    }
+
+
+    .mini-tools .btn-primary,
+.mini-tools .btn-ghost,
+.mini-tools .btn-danger{
+  width:40px;
+  height:40px;
+  min-width:40px;
+  padding:0;
+  border-radius:14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+#pickLogoBtn,
+#removeLogoBtn{
+  width:40px;
+  height:40px;
+  min-width:40px;
+  padding:0;
+  border-radius:14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+    .settings-actions{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+  width:100%;
+  margin-top:12px;
+}
+
+    .counter{
+      display:none; /* About সরানো হয়েছে */
+    }
+
+    .danger-box{
+      border:1px solid rgba(220,64,87,.16);
+      background: rgba(255,246,248,.96);
+      border-radius: 18px;
+      padding:12px;
+    }
+    .danger-box h3{
+  margin:0 0 8px;
+  color:var(--danger);
+  font-size:14px;
+  text-align:center;
+}
+
+#deleteAllBtn{
+  width:40px;
+  height:40px;
+  padding:0;
+  border-radius:14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:0;
+min-width:40px;
+background:var(--danger);
+}
+
+    /* =========================================================
+       মডাল
+       ========================================================= */
+    .modal-overlay{
+      position:fixed;
+      inset:0;
+      background: rgba(14,22,39,.28);
+      opacity:0;
+      pointer-events:none;
+      transition: opacity .16s ease;
+      z-index:100;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:16px;
+    }
+    .modal-overlay.show{
+      opacity:1;
+      pointer-events:auto;
+    }
+    .modal{
+      width:min(100%, 420px);
+      border:1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,255,255,.98);
+      overflow:hidden;
+    }
+    .modal-head{
+      padding:14px 14px 8px;
+    }
+    .modal-head h3{
+      margin:0;
+      font-size:16px;
+      font-weight:900;
+      text-align:center;
+    }
+    .modal-body{
+      padding:0 14px 14px;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.6;
+      text-align:center;
+    }
+    .modal-foot{
+      padding:0 14px 14px;
+      display:flex;
+      justify-content:center;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+
+    /* =========================================================
+       টোস্ট
+       ========================================================= */
+    .toast-stack{
+      position:fixed;
+      left:50%;
+      bottom:14px;
+      transform:translateX(-50%);
+      z-index:120;
+      width:min(100%, 320px);
+      padding:0 12px;
+      display:grid;
+      gap:8px;
+      pointer-events:none;
+    }
+    .toast{
+
+  width:max-content;
+  max-width:92%;
+
+  margin:0 auto;
+
+  padding:12px 18px;
+
+  border-radius:16px;
+
+  background:rgba(255,255,255,.96);
+
+  border:1px solid rgba(0,131,255,.14);
+
+  color:#0083ff;
+
+  font-size:13px;
+  font-weight:800;
+
+  letter-spacing:.2px;
+
+  backdrop-filter:blur(18px);
+
+  box-shadow:
+  0 10px 30px rgba(0,0,0,.08);
+
+  animation:toastIn .18s ease;
+}
+
+    @keyframes toastIn{
+
+  0%{
+    opacity:0;
+    transform:
+    translateY(30px)
+    scale(.92);
+    filter:blur(8px);
+  }
+
+  60%{
+    opacity:1;
+    transform:
+    translateY(-4px)
+    scale(1.02);
+    filter:blur(0);
+  }
+
+  100%{
+    opacity:1;
+    transform:
+    translateY(0)
+    scale(1);
+    filter:blur(0);
+  }
+}
+
+    /* =========================================================
+       রঙ পিকার
+       ========================================================= */
+    .color-row{
+      display:grid;
+      grid-template-columns: 1fr auto;
+      gap:8px;
+      align-items:center;
+    }
+    .color-swatch{
+      width:42px;
+      height:42px;
+      border-radius: 12px;
+      border:1px solid var(--line);
+      background: #ffffff;
+      overflow:hidden;
+      padding:0;
+      cursor:pointer;
+    }
+    .color-swatch input{
+      width:100%;
+      height:100%;
+      padding:0;
+      border:0;
+      background:transparent;
+      cursor:pointer;
+    }
+
+    .palette-grid{
+  display:none;
+}
+
+    .palette-btn{
+      height:42px;
+      border-radius: 12px;
+      border:1px solid var(--line);
+      cursor:pointer;
+      background:#fff;
+      padding:0;
+      display:block;
+      overflow:hidden;
+    }
+
+    .palette-btn span{
+      display:block;
+      width:100%;
+      height:100%;
+    }
+
+    /* =========================================================
+       রেসপন্সিভ
+       ========================================================= */
+    @media (max-width: 840px){
+      .drawer{ width:100vw; }
+      .form-grid{ grid-template-columns:1fr; }
+      .span-2{ grid-column:auto; }
+    }
+
+    @media (max-width: 540px){
+      .topbar{
+        padding:0 8px;
+        height:54px;
+      }
+      .logo{ width:36px; height:36px; border-radius: 11px; }
+      .brand-title{ font-size:14px; max-width: 42vw; }
+      .card{
+        min-height: 58px;
+        border-radius: 14px;
+        padding: 9px;
+      }
+      .card-media{
+        width:38px;
+        height:38px;
+        border-radius: 11px;
+      }
+      .card-title{
+        font-size:14px;
+      }
+      .drawer-head, .section, .drawer-body{
+        padding-left:10px;
+        padding-right:10px;
+      }
+      .mini-item{
+        grid-template-columns: 42px 1fr;
+      }
+      .mini-tools{
+        grid-column:1 / -1;
+        justify-content:flex-end;
+      }
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+    .settings-actions .btn-primary,
+.settings-actions .btn-ghost,
+.settings-actions .btn-danger{
+  min-width:100px;
+  justify-content:center;
+}
+
+@media (max-width:540px){
+
+  .settings-actions{
+    justify-content:center;
+    gap:8px;
+  }
+
+  .settings-actions .btn-primary,
+  .settings-actions .btn-ghost,
+  .settings-actions .btn-danger{
+    min-width:90px;
+    min-height:36px;
+    font-size:13px;
+  }
+
+  .drawer-body{
+    padding-bottom:24px;
+  }
+}
+
+
+
+
+
+
+
+
+.preview + div{
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+.preview + div .form-grid{
+  width:100%;
+}
+
+.preview + div .file-row{
+  flex-direction:row;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  width:100%;
+}
+
+.preview + div .btn-ghost{
+  min-width:110px;
+  min-height:38px;
+  border-radius:14px;
+}
+
+@media (max-width:540px){
+
+  .preview{
+    width:82px;
+    height:82px;
+    border-radius:20px;
+  }
+
+  .preview + div .btn-ghost{
+    min-width:96px;
+    min-height:36px;
+    font-size:13px;
+  }
+}
+  </style>
+</head>
+<body>
+  <div class="app" id="appRoot">
+    <!-- =========================================================
+         টপবার
+         ========================================================= -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo" id="topLogoBox" aria-label="লোগো">
+          <img id="topLogoImg" alt="লোগো" />
+          <span id="topLogoText">NO</span>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title" id="appTitleText">Noviqo</h1>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button class="btn btn-icon" id="openDrawerBtn" type="button" aria-label="সেটিংস">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 12h.01M12 12h.01M18 12h.01" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- =========================================================
+           হোম: শুধু পাতলা প্রজেক্ট টাইল
+           ========================================================= -->
+      <section class="content">
+        <div class="grid" id="projectGrid" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       সেটিংস ড্রয়ার
+       ========================================================= -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <h2>সেটিংস</h2>
+      <button class="btn btn-icon" id="closeDrawerBtn" type="button" aria-label="বন্ধ">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- =========================================================
+           অ্যাপ পরিচয়
+           ========================================================= -->
+      <section class="section">
+        <h3 style="text-align:center;">অ্যাপ পরিচয়</h3>
+        
+
+        <div class="file-row">
+          <div class="preview" id="logoPreviewBox">
+            <img id="logoPreviewImg" alt="লোগো প্রিভিউ" />
+            <span id="logoPreviewText">NO</span>
+          </div>
+
+          <div style="flex:1; min-width:220px;">
+            <div class="form-grid one">
+              <label>
+                <span style="text-align:center;">অ্যাপ নাম</span>
+                <input id="appTitleInput" class="input" type="text" maxlength="40" placeholder="Noviqo" autocomplete="off" />
+              </label>
+
+              <label>
+                <div class="file-row">
+                  <input id="logoInput" type="file" accept="image/*" hidden />
+                  <button class="btn-ghost" id="pickLogoBtn" type="button">
+
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+
+<path d="M4 7C4 5.9 4.9 5 6 5H18C19.1 5 20 5.9 20 7V17C20 18.1 19.1 19 18 19H6C4.9 19 4 18.1 4 17V7Z"
+stroke="currentColor"
+stroke-width="2.2"
+stroke-linejoin="round"/>
+
+<path d="M8 15L11 12L13.5 14.5L16.5 11.5L20 15"
+stroke="currentColor"
+stroke-width="2.2"
+stroke-linecap="round"
+stroke-linejoin="round"/>
+
+<circle cx="9" cy="9" r="1.7" fill="currentColor"/>
+
+</svg>
+
+</button>
+
+<button class="btn-danger" id="removeLogoBtn" type="button">
+
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+<path d="M3 6H21"
+stroke="currentColor"
+stroke-width="2.4"
+stroke-linecap="round"/>
+
+<path d="M8 6V4C8 3.4 8.4 3 9 3H15C15.6 3 16 3.4 16 4V6"
+stroke="currentColor"
+stroke-width="2.4"/>
+
+<path d="M19 6L18.3 19C18.2 20 17.4 21 16.4 21H7.6C6.6 21 5.8 20 5.7 19L5 6"
+stroke="currentColor"
+stroke-width="2.4"/>
+
+<path d="M10 11V17"
+stroke="currentColor"
+stroke-width="2.4"
+stroke-linecap="round"/>
+
+<path d="M14 11V17"
+stroke="currentColor"
+stroke-width="2.4"
+stroke-linecap="round"/>
+</svg>
+
+</button>
+                </div>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-actions">
+          <button class="btn-primary" id="saveIdentityBtn" type="button">সেভ</button>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           থিম কাস্টমাইজ
+           ========================================================= -->
+      <section class="section">
+        <h3>থিম কাস্টমাইজ</h3>
+        <p class="help">রং কোড লিখে বা প্যালেট বেছে অ্যাপ কাস্টমাইজ করুন।</p>
+
+        <div class="form-grid">
+          <label>
+            <span>প্রাইমারি রং</span>
+            <div class="color-row">
+              <input id="themePrimaryInput" class="input" type="text" maxlength="7" placeholder="#0083ff" autocomplete="off" />
+              <button class="color-swatch" type="button" data-sync="themePrimaryInput" aria-label="প্রাইমারি রং বাছাই">
+                <input id="themePrimaryPicker" type="color" value="#0083ff" />
+              </button>
+            </div>
+          </label>
+
+          <label>
+            <span>অ্যাকসেন্ট রং</span>
+            <div class="color-row">
+              <input id="themeAccentInput" class="input" type="text" maxlength="7" placeholder="#2a79ff" autocomplete="off" />
+              <button class="color-swatch" type="button" data-sync="themeAccentInput" aria-label="অ্যাকসেন্ট রং বাছাই">
+                <input id="themeAccentPicker" type="color" value="#2a79ff" />
+              </button>
+            </div>
+          </label>
+
+          <label>
+            <span>ব্যাকগ্রাউন্ড রং</span>
+            <div class="color-row">
+              <input id="themeBgInput" class="input" type="text" maxlength="7" placeholder="#f3f8ff" autocomplete="off" />
+              <button class="color-swatch" type="button" data-sync="themeBgInput" aria-label="ব্যাকগ্রাউন্ড রং বাছাই">
+                <input id="themeBgPicker" type="color" value="#f3f8ff" />
+              </button>
+            </div>
+          </label>
+
+          <label>
+            <span>কার্ড রং</span>
+            <div class="color-row">
+              <input id="themeCardInput" class="input" type="text" maxlength="7" placeholder="#ffffff" autocomplete="off" />
+              <button class="color-swatch" type="button" data-sync="themeCardInput" aria-label="কার্ড রং বাছাই">
+                <input id="themeCardPicker" type="color" value="#ffffff" />
+              </button>
+            </div>
+          </label>
+
+          <label class="span-2">
+            
+            <div class="palette-grid" id="paletteGrid"></div>
+          </label>
+        </div>
+
+        <div class="settings-actions">
+          <button class="btn-primary" id="saveThemeBtn" type="button">সেভ</button>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           প্রজেক্ট যোগ / এডিট
+           ========================================================= -->
+      <section class="section">
+        <h3 id="projectFormTitle">নতুন প্রজেক্ট</h3>
+        <p class="help">এখান থেকেই নতুন আইটেম যোগ ও এডিট করা যাবে।</p>
+
+        <div class="form-grid">
+          <label class="span-2">
+            <span>প্রজেক্ট ছবি</span>
+            <div class="file-row">
+              <div class="preview" id="projectPreviewBox">
+                <img id="projectPreviewImg" alt="প্রজেক্ট প্রিভিউ" />
+                <span id="projectPreviewText">LP</span>
+              </div>
+              <div style="flex:1; min-width:220px;">
+                <input id="projectImageInput" type="file" accept="image/*" hidden />
+                <button class="btn-ghost" id="pickProjectImageBtn" type="button">ছবি বাছুন</button>
+              </div>
+            </div>
+          </label>
+
+          <label class="span-2">
+            <span>টাইটেল</span>
+            <input id="projectTitleInput" class="input" type="text" maxlength="90" placeholder="প্রজেক্ট নাম" autocomplete="off" />
+          </label>
+
+          <label class="span-2">
+            <span>লিংক</span>
+            <input id="projectLinkInput" class="input" type="text" maxlength="300" placeholder="https://example.com" autocomplete="off" />
+          </label>
+
+        </div>
+
+        <div class="settings-actions">
+          <button class="btn-ghost" id="resetProjectBtn" type="button">রিসেট</button>
+          <button class="btn-primary" id="saveProjectBtn" type="button">সেভ</button>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           প্রজেক্ট ম্যানেজার
+           ========================================================= -->
+      <section class="section">
+        <h3>প্রজেক্ট ম্যানেজার</h3>
+        <p class="help">এডিট, মুছা ও সরাসরি খুলে দেখা যাবে।</p>
+        <div class="mini-list" id="miniList"></div>
+      </section>
+
+      <!-- =========================================================
+           সব ডাটা মুছুন
+           ========================================================= -->
+      <section class="danger-box">
+        <h3>সব ডাটা মুছুন</h3>
+        <p class="help" style="text-align:center;">
+  সব প্রজেক্ট, লোগো, থিম একসাথে মুছে যাবে।
+</p>
+        <div class="settings-actions" style="margin-top:0;">
+          <button class="btn-danger" id="deleteAllBtn" type="button">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+<path d="M3 6H21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M8 6V4C8 3.4 8.4 3 9 3H15C15.6 3 16 3.4 16 4V6" stroke="currentColor" stroke-width="2.4"/>
+<path d="M19 6L18.3 19C18.2 20 17.4 21 16.4 21H7.6C6.6 21 5.8 20 5.7 19L5 6" stroke="currentColor" stroke-width="2.4"/>
+<path d="M10 11V17" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M14 11V17" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+</svg>
+</button>
+        </div>
+      </section>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       কনফার্ম মডাল
+       ========================================================= -->
+  <div class="modal-overlay" id="confirmOverlay" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="confirmTitle">নিশ্চিত?</h3>
+      </div>
+      <div class="modal-body" id="confirmText">আপনি কি সত্যি ডিলিট করতে চান?</div>
+      <div class="modal-foot">
+        <button class="btn-ghost" id="confirmNoBtn" type="button">না</button>
+        <button class="btn-danger" id="confirmYesBtn" type="button">হ্যাঁ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       টোস্ট
+       ========================================================= -->
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+    /* =========================================================
+       নোভিকো - ডাটা স্টোর
+       ========================================================= */
+    const DB_NAME = 'noviqo-hub';
+    const DB_VERSION = 1;
+    const SETTINGS_KEY = 'config';
+
+    const DEFAULT_SETTINGS = Object.freeze({
+      id: SETTINGS_KEY,
+      appTitle: 'Noviqo',
+      logo: '',
+      theme: {
+        primary: '#0083ff',
+        accent: '#2a79ff',
+        bg: '#f3f8ff',
+        card: '#ffffff',
+        text: '#102345'
+      },
+      updatedAt: Date.now()
+    });
+
+    const PRESET_PALETTES = [
+      { primary:'#0083ff', accent:'#2a79ff', bg:'#f3f8ff', card:'#ffffff' },
+      { primary:'#0f4c5c', accent:'#00a6a6', bg:'#effbfb', card:'#ffffff' },
+      { primary:'#5a189a', accent:'#9d4edd', bg:'#faf3ff', card:'#ffffff' },
+      { primary:'#8a2d2d', accent:'#ff6b6b', bg:'#fff6f6', card:'#ffffff' },
+      { primary:'#1f4e79', accent:'#4da3ff', bg:'#f7fbff', card:'#ffffff' },
+      { primary:'#16324f', accent:'#e9b949', bg:'#fbfbf7', card:'#ffffff' },
+      { primary:'#12372a', accent:'#2dc653', bg:'#f2fbf5', card:'#ffffff' },
+      { primary:'#2d3142', accent:'#7c9cff', bg:'#f7f8fc', card:'#ffffff' },
+      { primary:'#2b2d42', accent:'#ef233c', bg:'#f9f9fb', card:'#ffffff' }
+    ];
+
+    const state = {
+      db: null,
+      settings: structuredClone(DEFAULT_SETTINGS),
+      projects: [],
+      editingId: null,
+      currentProjectImage: '',
+      currentLogo: '',
+      pendingAction: null
+    };
+
+    const els = {};
+    const $ = (id) => document.getElementById(id);
+
+    /* =========================================================
+       এলিমেন্ট ক্যাশ
+       ========================================================= */
+    function cacheElements(){
+      [
+        'topLogoBox','topLogoImg','topLogoText','appTitleText',
+        'openDrawerBtn','closeDrawerBtn','drawer','drawerOverlay',
+        'projectGrid',
+        'logoInput','pickLogoBtn','removeLogoBtn','saveIdentityBtn','appTitleInput',
+        'themePrimaryInput','themeAccentInput','themeBgInput','themeCardInput',
+        'themePrimaryPicker','themeAccentPicker','themeBgPicker','themeCardPicker',
+        'paletteGrid','saveThemeBtn',
+        'projectFormTitle','projectImageInput','pickProjectImageBtn','projectPreviewImg','projectPreviewText',
+        'projectTitleInput','projectLinkInput','projectDescInput','saveProjectBtn','resetProjectBtn',
+        'miniList','deleteAllBtn',
+        'logoPreviewImg','logoPreviewText',
+        'confirmOverlay','confirmTitle','confirmText','confirmYesBtn','confirmNoBtn',
+        'toastStack'
+      ].forEach(k => els[k] = $(k));
+    }
+
+    /* =========================================================
+       ইউটিলিটি
+       ========================================================= */
+    const uid = () => (crypto?.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2));
+    const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+    const now = () => Date.now();
+
+    function cleanText(v){
+      return String(v ?? '').replace(/\s+/g, ' ').trim();
+    }
+
+    function initials(text){
+      const t = cleanText(text);
+      if(!t) return 'NO';
+      const parts = t.split(' ').filter(Boolean).slice(0,2);
+      const out = parts.map(x => x[0]).join('').toUpperCase();
+      return (out || t.slice(0,2).toUpperCase()).slice(0,2);
+    }
+
+    function isValidHex(value){
+      return /^#[0-9a-fA-F]{6}$/.test(String(value).trim());
+    }
+
+    function isValidTitle(value){
+      return /^[\p{L}\p{N}\s.,_()\-#@&/'"]{1,90}$/u.test(String(value).trim());
+    }
+
+    function isValidDesc(value){
+      return String(value).trim().length <= 180;
+    }
+
+    function isValidLink(value){
+      const v = cleanText(value);
+      return /^(https?:\/\/|mailto:|tel:|file:\/\/\/|\.{1,2}\/|\/)/i.test(v);
+    }
+
+    function oneWordToast(word){
+      const text = String(word || '').trim().split(/\s+/)[0] || 'OK';
+      const node = document.createElement('div');
+      node.className = 'toast';
+      node.textContent = text.slice(0, 16);
+      els.toastStack.appendChild(node);
+      setTimeout(() => {
+
+  node.style.transform =
+  'translateY(24px) scale(.92)';
+
+  node.style.opacity = '0';
+
+  node.style.filter = 'blur(6px)';
+
+  setTimeout(() => node.remove(), 180);
+
+}, 1000);
+    }
+
+    function formatDate(ts){
+      try{
+        return new Intl.DateTimeFormat('bn-BD', { day:'2-digit', month:'short', year:'numeric' }).format(new Date(ts));
+      }catch{
+        return '';
+      }
+    }
+
+    function hexToRgba(hex, alpha){
+      const m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+      if(!m) return `rgba(255,255,255,${alpha})`;
+      return `rgba(${parseInt(m[1],16)}, ${parseInt(m[2],16)}, ${parseInt(m[3],16)}, ${alpha})`;
+    }
+
+    function applyTheme(theme){
+      const t = { ...DEFAULT_SETTINGS.theme, ...(theme || {}) };
+      document.documentElement.style.setProperty('--primary', t.primary);
+      document.documentElement.style.setProperty('--primary2', t.accent);
+      document.documentElement.style.setProperty('--accent', t.accent);
+      document.documentElement.style.setProperty('--bg', t.bg);
+      document.documentElement.style.setProperty('--bg2', mixColor(t.bg, '#ffffff', 76));
+      document.documentElement.style.setProperty('--surface', hexToRgba(t.card, .92));
+      document.documentElement.style.setProperty('--surface-solid', hexToRgba(t.card, 1));
+      document.documentElement.style.setProperty('--text', t.text);
+      document.documentElement.style.setProperty('--line', hexToRgba(t.text, .10));
+      document.documentElement.style.setProperty('--line-strong', hexToRgba(t.text, .16));
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if(meta) meta.setAttribute('content', t.bg);
+    }
+
+    function mixColor(hex, otherHex, amount){
+      const a = hex.replace('#','');
+      const b = otherHex.replace('#','');
+      const ar = parseInt(a.slice(0,2),16), ag = parseInt(a.slice(2,4),16), ab = parseInt(a.slice(4,6),16);
+      const br = parseInt(b.slice(0,2),16), bg = parseInt(b.slice(2,4),16), bb = parseInt(b.slice(4,6),16);
+      const p = clamp(amount, 0, 100)/100;
+      const r = Math.round(ar + (br - ar) * p);
+      const g = Math.round(ag + (bg - ag) * p);
+      const bl = Math.round(ab + (bb - ab) * p);
+      return `#${[r,g,bl].map(v => v.toString(16).padStart(2,'0')).join('')}`;
+    }
+
+    function showPreview(imgEl, textEl, dataUrl, fallback){
+      if(dataUrl){
+        imgEl.src = dataUrl;
+        imgEl.style.display = 'block';
+        textEl.style.display = 'none';
+      }else{
+        imgEl.removeAttribute('src');
+        imgEl.style.display = 'none';
+        textEl.style.display = 'block';
+        textEl.textContent = fallback;
+      }
+    }
+
+    function fileToDataURL(file, maxSize = 900, quality = 0.82){
+      return new Promise((resolve, reject) => {
+        if(!file || !file.type?.startsWith('image/')) return resolve('');
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('read'));
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
+            const w = Math.max(1, Math.round(img.width * scale));
+            const h = Math.max(1, Math.round(img.height * scale));
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d', { alpha:true });
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = () => reject(new Error('img'));
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    /* =========================================================
+       IndexedDB
+       ========================================================= */
+    function openDB(){
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, DB_VERSION);
+
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if(!db.objectStoreNames.contains('settings')){
+            db.createObjectStore('settings', { keyPath:'id' });
+          }
+          if(!db.objectStoreNames.contains('projects')){
+            const store = db.createObjectStore('projects', { keyPath:'id' });
+            store.createIndex('updatedAt', 'updatedAt', { unique:false });
+          }
+        };
+
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function tx(storeName, mode='readonly'){
+      return state.db.transaction(storeName, mode).objectStore(storeName);
+    }
+
+    function idbGetAll(storeName){
+      return new Promise((resolve, reject) => {
+        const req = tx(storeName, 'readonly').getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function idbGet(storeName, key){
+      return new Promise((resolve, reject) => {
+        const req = tx(storeName, 'readonly').get(key);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function idbPut(storeName, value){
+      return new Promise((resolve, reject) => {
+        const req = tx(storeName, 'readwrite').put(value);
+        req.onsuccess = () => resolve(value);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function idbDelete(storeName, key){
+      return new Promise((resolve, reject) => {
+        const req = tx(storeName, 'readwrite').delete(key);
+        req.onsuccess = () => resolve();
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function idbClear(storeName){
+      return new Promise((resolve, reject) => {
+        const req = tx(storeName, 'readwrite').clear();
+        req.onsuccess = () => resolve();
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    /* =========================================================
+       থিম প্যালেট
+       ========================================================= */
+    function renderPalette(){
+      els.paletteGrid.textContent = '';
+      const frag = document.createDocumentFragment();
+
+      PRESET_PALETTES.forEach((p, index) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'palette-btn';
+        btn.title = `প্যালেট ${index + 1}`;
+
+        const span = document.createElement('span');
+        span.style.background = `linear-gradient(135deg, ${p.primary}, ${p.accent})`;
+        btn.appendChild(span);
+
+        btn.addEventListener('click', () => {
+          setThemeFields(p);
+          applyPreviewTheme(p);
+          oneWordToast('সেট');
+        });
+
+        frag.appendChild(btn);
+      });
+
+      els.paletteGrid.appendChild(frag);
+    }
+
+    function setThemeFields(theme){
+      els.themePrimaryInput.value = theme.primary;
+      els.themeAccentInput.value = theme.accent;
+      els.themeBgInput.value = theme.bg;
+      els.themeCardInput.value = theme.card;
+
+      els.themePrimaryPicker.value = theme.primary;
+      els.themeAccentPicker.value = theme.accent;
+      els.themeBgPicker.value = theme.bg;
+      els.themeCardPicker.value = theme.card;
+    }
+
+    function applyPreviewTheme(theme){
+      applyTheme({
+        primary: theme.primary,
+        accent: theme.accent,
+        bg: theme.bg,
+        card: theme.card,
+        text: DEFAULT_SETTINGS.theme.text
+      });
+    }
+
+    function parseThemeInputs(){
+      return {
+        primary: cleanText(els.themePrimaryInput.value),
+        accent: cleanText(els.themeAccentInput.value),
+        bg: cleanText(els.themeBgInput.value),
+        card: cleanText(els.themeCardInput.value),
+        text: DEFAULT_SETTINGS.theme.text
+      };
+    }
+
+    function syncThemeInputsFromPicker(inputId, hex){
+      const input = $(inputId);
+      if(input) input.value = hex;
+    }
+
+    function bindColorSync(){
+      const items = [
+        ['themePrimaryPicker','themePrimaryInput'],
+        ['themeAccentPicker','themeAccentInput'],
+        ['themeBgPicker','themeBgInput'],
+        ['themeCardPicker','themeCardInput']
+      ];
+
+      items.forEach(([pickerId, inputId]) => {
+        const picker = els[pickerId];
+        const input = els[inputId];
+
+        picker.addEventListener('input', () => {
+          input.value = picker.value;
+          if(isValidHex(input.value)) applyPreviewTheme({ ...parseThemeInputs(), [inputId.includes('Primary') ? 'primary' : inputId.includes('Accent') ? 'accent' : inputId.includes('Bg') ? 'bg' : 'card']: picker.value });
+        });
+
+        input.addEventListener('input', () => {
+          const v = cleanText(input.value);
+          if(/^#[0-9a-fA-F]{6}$/.test(v)) picker.value = v;
+          if(v.length === 7 && isValidHex(v)) applyPreviewTheme({ ...parseThemeInputs(), [inputId.includes('Primary') ? 'primary' : inputId.includes('Accent') ? 'accent' : inputId.includes('Bg') ? 'bg' : 'card']: v });
+        });
+      });
+    }
+
+    /* =========================================================
+       হেডার / প্রিভিউ
+       ========================================================= */
+    function syncHeader(){
+      const title = cleanText(state.settings.appTitle) || 'Noviqo';
+      els.appTitleText.textContent = title;
+
+      els.appTitleInput.value = title;
+      showPreview(els.topLogoImg, els.topLogoText, state.settings.logo, initials(title));
+      showPreview(els.logoPreviewImg, els.logoPreviewText, state.settings.logo, initials(title));
+
+      setThemeFields({
+        primary: state.settings.theme.primary,
+        accent: state.settings.theme.accent,
+        bg: state.settings.theme.bg,
+        card: state.settings.theme.card
+      });
+
+      applyTheme(state.settings.theme);
+    }
+
+    /* =========================================================
+       প্রজেক্ট রেন্ডার
+       ========================================================= */
+    function renderProjects(){
+      const grid = els.projectGrid;
+      grid.textContent = '';
+
+      if(!state.projects.length){
+        const empty = document.createElement('div');
+        empty.className = 'empty';
+
+        const h3 = document.createElement('h3');
+        h3.textContent = 'কোনো প্রজেক্ট নেই';
+
+        const p = document.createElement('p');
+        p.textContent = 'ডান দিকের সেটিংস পেজ থেকে নতুন প্রজেক্ট যোগ করুন।';
+
+        empty.append(h3, p);
+        grid.appendChild(empty);
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+      state.projects.forEach(item => frag.appendChild(createCard(item)));
+      grid.appendChild(frag);
+    }
+
+    function createCard(item){
+      const card = document.createElement('article');
+      card.className = 'card';
+
+      const media = document.createElement('div');
+      media.className = 'card-media';
+
+      const img = document.createElement('img');
+      img.alt = item.title ? `${item.title} ছবি` : 'ছবি';
+      if(item.image){
+        img.src = item.image;
+        img.style.display = 'block';
+      }
+
+      const fb = document.createElement('div');
+      fb.className = 'card-fallback';
+      fb.textContent = initials(item.title);
+
+      media.append(img, fb);
+
+      const body = document.createElement('div');
+      body.className = 'card-body';
+
+      const title = document.createElement('h3');
+      title.className = 'card-title';
+      title.textContent = cleanText(item.title);
+
+      const arrow = document.createElement('div');
+      arrow.className = 'card-arrow';
+      arrow.innerHTML = `
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      `;
+
+      body.append(title, arrow);
+      card.append(media, body);
+
+      card.addEventListener('click', () => openLink(item.link));
+      return card;
+    }
+
+    function renderMiniList(){
+      const list = [...state.projects].sort((a,b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+      els.miniList.textContent = '';
+
+      if(!list.length){
+        const empty = document.createElement('div');
+        empty.className = 'empty';
+        empty.style.padding = '14px';
+        const p = document.createElement('p');
+        p.style.margin = '0';
+        p.textContent = 'এখনো কিছু নেই';
+        empty.appendChild(p);
+        els.miniList.appendChild(empty);
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+      list.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'mini-item';
+
+        const thumb = document.createElement('div');
+        thumb.className = 'mini-thumb';
+
+        const img = document.createElement('img');
+        img.alt = '';
+        if(item.image){
+          img.src = item.image;
+          img.style.display = 'block';
+        }
+
+        const fb = document.createElement('span');
+        fb.textContent = initials(item.title);
+
+        thumb.append(img, fb);
+
+        const info = document.createElement('div');
+        info.className = 'mini-info';
+
+        const t = document.createElement('p');
+        t.className = 'mini-title';
+        t.textContent = cleanText(item.title);
+
+        const d = document.createElement('p');
+        d.className = 'mini-desc';
+        d.textContent = formatDate(item.updatedAt);
+
+        info.append(t, d);
+
+        const tools = document.createElement('div');
+        tools.className = 'mini-tools';
+
+        const openBtn = document.createElement('button');
+        openBtn.className = 'btn-primary';
+        openBtn.type = 'button';
+        openBtn.innerHTML = `
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+<path d="M14 5H19V10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10 14L19 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M19 14V19H5V5H10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+`;
+        openBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openLink(item.link);
+        });
+
+        const editBtn = document.createElement('button');
+        editBtn.className = 'btn-ghost';
+        editBtn.type = 'button';
+        editBtn.innerHTML = `
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+<path d="M12 20H21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4 12.5-12.5z"
+stroke="currentColor"
+stroke-width="2.4"
+stroke-linejoin="round"/>
+</svg>
+`;
+        editBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          beginEdit(item.id);
+        });
+
+        const delBtn = document.createElement('button');
+        delBtn.className = 'btn-danger';
+        delBtn.type = 'button';
+        delBtn.innerHTML = `
+<svg width="21" height="21" viewBox="0 0 24 24" fill="none">
+<path d="M3 6H21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M8 6V4C8 3.4 8.4 3 9 3H15C15.6 3 16 3.4 16 4V6" stroke="currentColor" stroke-width="2.4"/>
+<path d="M19 6L18.3 19C18.2 20 17.4 21 16.4 21H7.6C6.6 21 5.8 20 5.7 19L5 6" stroke="currentColor" stroke-width="2.4"/>
+<path d="M10 11V17" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M14 11V17" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+</svg>
+`;
+        delBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          confirmBox('ডিলিট?', 'আপনি কি সত্যি এই প্রজেক্টটি মুছতে চান?', async () => {
+            await deleteProject(item.id);
+          });
+        });
+
+        tools.append(openBtn, editBtn, delBtn);
+        row.append(thumb, info, tools);
+        frag.appendChild(row);
+      });
+
+      els.miniList.appendChild(frag);
+    }
+
+    /* =========================================================
+       লিংক ওপেন
+       ========================================================= */
+    function openLink(link){
+      const url = cleanText(link);
+      if(!isValidLink(url)){
+        oneWordToast('ভুল');
+        return;
+      }
+      try{
+        window.open(url, '_blank', 'noopener,noreferrer');
+        oneWordToast('খুলল');
+      }catch{
+        location.href = url;
+      }
+    }
+
+    /* =========================================================
+       ড্রয়ার / কনফার্ম
+       ========================================================= */
+    function openDrawer(){
+  els.drawer.classList.add('show');
+  els.drawerOverlay.classList.add('show');
+  els.drawer.setAttribute('aria-hidden', 'false');
+
+  // সবসময় একেবারে উপরে শুরু হবে
+  const body = document.querySelector('.drawer-body');
+  if(body){
+    body.scrollTo({
+      top: 0,
+      behavior: 'instant'
+    });
+  }
+}
+
+    function closeDrawer(){
+      els.drawer.classList.remove('show');
+      els.drawerOverlay.classList.remove('show');
+      els.drawer.setAttribute('aria-hidden', 'true');
+      clearProjectPreviewIfBlank();
+    }
+
+    function confirmBox(title, message, onYes){
+      els.confirmTitle.textContent = title;
+      els.confirmText.textContent = message;
+      state.pendingAction = onYes;
+      els.confirmOverlay.classList.add('show');
+      setTimeout(() => els.confirmYesBtn.focus(), 20);
+    }
+
+    function closeConfirm(){
+      els.confirmOverlay.classList.remove('show');
+      state.pendingAction = null;
+    }
+
+    /* =========================================================
+       প্রজেক্ট ফর্ম
+       ========================================================= */
+    function resetProjectForm(){
+      state.editingId = null;
+      state.currentProjectImage = '';
+      els.projectFormTitle.textContent = 'নতুন প্রজেক্ট';
+      els.saveProjectBtn.textContent = 'সেভ';
+      els.projectImageInput.value = '';
+      els.projectTitleInput.value = '';
+      els.projectLinkInput.value = '';
+      showPreview(els.projectPreviewImg, els.projectPreviewText, '', 'LP');
+    }
+
+    function fillProjectForm(item){
+      state.editingId = item.id;
+      state.currentProjectImage = item.image || '';
+      els.projectFormTitle.textContent = 'প্রজেক্ট এডিট';
+      els.saveProjectBtn.textContent = 'আপডেট';
+      els.projectTitleInput.value = item.title || '';
+      els.projectLinkInput.value = item.link || '';
+      els.projectImageInput.value = '';
+      showPreview(els.projectPreviewImg, els.projectPreviewText, item.image || '', 'LP');
+    }
+
+    function beginEdit(id){
+      const item = state.projects.find(x => x.id === id);
+      if(!item){
+        oneWordToast('ভুল');
+        return;
+      }
+      fillProjectForm(item);
+      openDrawer();
+    }
+
+    async function saveProject(){
+      const title = cleanText(els.projectTitleInput.value);
+      const link = cleanText(els.projectLinkInput.value);
+
+      if(!isValidTitle(title)) return oneWordToast('ভুল');
+      if(!isValidLink(link)) return oneWordToast('ভুল');
+
+      let image = state.currentProjectImage || '';
+      const file = els.projectImageInput.files && els.projectImageInput.files[0];
+      if(file) image = await fileToDataURL(file, 1200, 0.82);
+
+      const payload = {
+        id: state.editingId || uid(),
+        title,
+        link,
+        image,
+        createdAt: state.editingId ? (state.projects.find(x => x.id === state.editingId)?.createdAt || now()) : now(),
+        updatedAt: now()
+      };
+
+      await idbPut('projects', payload);
+
+      const idx = state.projects.findIndex(x => x.id === payload.id);
+      if(idx >= 0) state.projects[idx] = payload;
+      else state.projects.unshift(payload);
+
+      state.projects.sort((a,b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+      state.editingId = null;
+      state.currentProjectImage = '';
+      renderProjects();
+      renderMiniList();
+      resetProjectForm();
+      closeDrawer();
+      oneWordToast('সেভ');
+    }
+
+    async function deleteProject(id){
+      await idbDelete('projects', id);
+      state.projects = state.projects.filter(x => x.id !== id);
+      renderProjects();
+      renderMiniList();
+      oneWordToast('মুছল');
+      closeConfirm();
+    }
+
+    async function deleteAll(){
+      await idbClear('projects');
+      await idbPut('settings', structuredClone(DEFAULT_SETTINGS));
+      state.settings = structuredClone(DEFAULT_SETTINGS);
+      state.projects = [];
+      state.editingId = null;
+      state.currentProjectImage = '';
+      applyTheme(state.settings.theme);
+      syncHeader();
+      renderProjects();
+      renderMiniList();
+      resetProjectForm();
+      closeConfirm();
+      setTimeout(() => {
+  closeDrawer();
+}, 180);
+      oneWordToast('মুছল');
+    }
+
+    /* =========================================================
+       পরিচয় / থিম / লোগো
+       ========================================================= */
+    async function saveIdentity(){
+      const title = cleanText(els.appTitleInput.value) || 'Noviqo';
+      if(!isValidTitle(title)) return oneWordToast('ভুল');
+
+      let logo = state.settings.logo || '';
+      const file = els.logoInput.files && els.logoInput.files[0];
+      if(file) logo = await fileToDataURL(file, 480, 0.84);
+
+      state.settings.appTitle = title;
+      await saveSettings({ appTitle: title, logo });
+      els.logoInput.value = '';
+      oneWordToast('সেভ');
+    }
+
+    async function removeLogo(){
+      await saveSettings({ logo: '' });
+      els.logoInput.value = '';
+      oneWordToast('মুছল');
+    }
+
+    function validateColorTextInput(inputEl, pickerEl){
+      const v = cleanText(inputEl.value);
+      if(/^#[0-9a-fA-F]{6}$/.test(v)){
+        pickerEl.value = v;
+        return v;
+      }
+      return null;
+    }
+
+    async function saveTheme(){
+      const primary = validateColorTextInput(els.themePrimaryInput, els.themePrimaryPicker);
+      const accent = validateColorTextInput(els.themeAccentInput, els.themeAccentPicker);
+      const bg = validateColorTextInput(els.themeBgInput, els.themeBgPicker);
+      const card = validateColorTextInput(els.themeCardInput, els.themeCardPicker);
+
+      if(!primary || !accent || !bg || !card) return oneWordToast('ভুল');
+
+      const theme = { primary, accent, bg, card, text: DEFAULT_SETTINGS.theme.text };
+      await saveSettings({ theme });
+      oneWordToast('সেভ');
+    }
+
+    function applyPreviewThemeToInputs(theme){
+      els.themePrimaryInput.value = theme.primary;
+      els.themeAccentInput.value = theme.accent;
+      els.themeBgInput.value = theme.bg;
+      els.themeCardInput.value = theme.card;
+
+      els.themePrimaryPicker.value = theme.primary;
+      els.themeAccentPicker.value = theme.accent;
+      els.themeBgPicker.value = theme.bg;
+      els.themeCardPicker.value = theme.card;
+    }
+
+    function clearProjectPreviewIfBlank(){
+      if(!state.editingId && !els.projectTitleInput.value && !els.projectLinkInput.value && !els.projectDescInput.value && !state.currentProjectImage){
+        showPreview(els.projectPreviewImg, els.projectPreviewText, '', 'LP');
+      }
+    }
+
+    /* =========================================================
+       ইভেন্ট
+       ========================================================= */
+    function bindEvents(){
+      els.openDrawerBtn.addEventListener('click', openDrawer);
+      els.closeDrawerBtn.addEventListener('click', closeDrawer);
+      els.drawerOverlay.addEventListener('click', closeDrawer);
+
+      els.pickLogoBtn.addEventListener('click', () => els.logoInput.click());
+      els.pickProjectImageBtn.addEventListener('click', () => els.projectImageInput.click());
+
+      els.logoInput.addEventListener('change', async () => {
+        const file = els.logoInput.files && els.logoInput.files[0];
+        if(!file) return;
+        try{
+          const data = await fileToDataURL(file, 480, 0.84);
+          state.settings.logo = data;
+          showPreview(els.topLogoImg, els.topLogoText, data, initials(state.settings.appTitle));
+          showPreview(els.logoPreviewImg, els.logoPreviewText, data, initials(state.settings.appTitle));
+          oneWordToast('প্রস্তুত');
+        }catch{
+          oneWordToast('ভুল');
+        }
+      });
+
+      els.projectImageInput.addEventListener('change', async () => {
+        const file = els.projectImageInput.files && els.projectImageInput.files[0];
+        if(!file) return;
+        try{
+          const data = await fileToDataURL(file, 1200, 0.82);
+          state.currentProjectImage = data;
+          showPreview(els.projectPreviewImg, els.projectPreviewText, data, 'LP');
+          oneWordToast('প্রস্তুত');
+        }catch{
+          oneWordToast('ভুল');
+        }
+      });
+
+      els.removeLogoBtn.addEventListener('click', removeLogo);
+      els.saveIdentityBtn.addEventListener('click', saveIdentity);
+      els.saveThemeBtn.addEventListener('click', saveTheme);
+
+      els.resetProjectBtn.addEventListener('click', () => {
+        resetProjectForm();
+        oneWordToast('রিসেট');
+      });
+      els.saveProjectBtn.addEventListener('click', saveProject);
+
+      els.deleteAllBtn.addEventListener('click', () => {
+        confirmBox('ডিলিট?', 'সব প্রজেক্ট, লোগো এবং থিম মুছে যাবে।', deleteAll);
+      });
+
+      els.confirmNoBtn.addEventListener('click', closeConfirm);
+      els.confirmYesBtn.addEventListener('click', async () => {
+        if(typeof state.pendingAction === 'function') await state.pendingAction();
+      });
+
+      els.confirmOverlay.addEventListener('click', (e) => {
+        if(e.target === els.confirmOverlay) closeConfirm();
+      });
+
+      els.projectTitleInput.addEventListener('input', () => {});
+      els.projectLinkInput.addEventListener('input', () => {});
+      els.projectDescInput.addEventListener('input', () => {});
+
+      document.addEventListener('keydown', (e) => {
+        if(e.key === 'Escape'){
+          closeConfirm();
+          closeDrawer();
+        }
+      });
+
+      document.addEventListener('contextmenu', (e) => e.preventDefault(), { capture:true });
+      document.addEventListener('selectstart', (e) => e.preventDefault(), { capture:true });
+      document.addEventListener('dragstart', (e) => e.preventDefault(), { capture:true });
+
+      bindColorSync();
+    }
+
+    function bindColorSync(){
+      const map = [
+        [els.themePrimaryPicker, els.themePrimaryInput],
+        [els.themeAccentPicker, els.themeAccentInput],
+        [els.themeBgPicker, els.themeBgInput],
+        [els.themeCardPicker, els.themeCardInput]
+      ];
+
+      map.forEach(([picker, input]) => {
+        picker.addEventListener('input', () => {
+          input.value = picker.value;
+        });
+
+        input.addEventListener('input', () => {
+          const v = cleanText(input.value);
+          if(/^#[0-9a-fA-F]{6}$/.test(v)){
+            picker.value = v;
+          }
+        });
+      });
+
+      els.themePrimaryInput.addEventListener('blur', () => { if(/^#[0-9a-fA-F]{6}$/.test(cleanText(els.themePrimaryInput.value))) applyPreviewThemeToInputs({ primary: cleanText(els.themePrimaryInput.value), accent: cleanText(els.themeAccentInput.value) || '#2a79ff', bg: cleanText(els.themeBgInput.value) || '#f3f8ff', card: cleanText(els.themeCardInput.value) || '#ffffff' }); });
+      els.themeAccentInput.addEventListener('blur', () => { if(/^#[0-9a-fA-F]{6}$/.test(cleanText(els.themeAccentInput.value))) applyPreviewThemeToInputs({ primary: cleanText(els.themePrimaryInput.value) || '#0083ff', accent: cleanText(els.themeAccentInput.value), bg: cleanText(els.themeBgInput.value) || '#f3f8ff', card: cleanText(els.themeCardInput.value) || '#ffffff' }); });
+      els.themeBgInput.addEventListener('blur', () => { if(/^#[0-9a-fA-F]{6}$/.test(cleanText(els.themeBgInput.value))) applyPreviewThemeToInputs({ primary: cleanText(els.themePrimaryInput.value) || '#0083ff', accent: cleanText(els.themeAccentInput.value) || '#2a79ff', bg: cleanText(els.themeBgInput.value), card: cleanText(els.themeCardInput.value) || '#ffffff' }); });
+      els.themeCardInput.addEventListener('blur', () => { if(/^#[0-9a-fA-F]{6}$/.test(cleanText(els.themeCardInput.value))) applyPreviewThemeToInputs({ primary: cleanText(els.themePrimaryInput.value) || '#0083ff', accent: cleanText(els.themeAccentInput.value) || '#2a79ff', bg: cleanText(els.themeBgInput.value) || '#f3f8ff', card: cleanText(els.themeCardInput.value) }); });
+    }
+
+    /* =========================================================
+       সেভ / লোড
+       ========================================================= */
+    async function loadSettings(){
+      const saved = await idbGet('settings', SETTINGS_KEY);
+      state.settings = saved
+        ? { ...structuredClone(DEFAULT_SETTINGS), ...saved, theme: { ...DEFAULT_SETTINGS.theme, ...(saved.theme || {}) } }
+        : structuredClone(DEFAULT_SETTINGS);
+      applyTheme(state.settings.theme);
+      syncHeader();
+      renderPalette();
+    }
+
+    async function saveSettings(partial = {}){
+      state.settings = {
+        ...state.settings,
+        ...partial,
+        theme: { ...state.settings.theme, ...(partial.theme || {}) },
+        updatedAt: now()
+      };
+      await idbPut('settings', state.settings);
+      syncHeader();
+      applyTheme(state.settings.theme);
+    }
+
+    async function loadProjects(){
+      state.projects = (await idbGetAll('projects')).sort((a,b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+      renderProjects();
+      renderMiniList();
+    }
+
+    /* =========================================================
+       শুরু
+       ========================================================= */
+    async function init(){
+      cacheElements();
+      renderPalette();
+      try{
+        state.db = await openDB();
+        await loadSettings();
+        await loadProjects();
+        resetProjectForm();
+        oneWordToast('প্রস্তুত');
+      }catch(err){
+        console.error(err);
+        state.db = null;
+        state.settings = structuredClone(DEFAULT_SETTINGS);
+        applyTheme(state.settings.theme);
+        syncHeader();
+        renderProjects();
+        renderMiniList();
+      }
+
+      bindEvents();
+    }
+
+    init();
+  </script>
+</body>
+</html>
